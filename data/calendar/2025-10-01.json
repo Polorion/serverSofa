@@ -1,0 +1,39 @@
+{
+  "order": [],
+  "writeoff": [
+    {
+      "name": "Пакет ЖС для фри и айдахо, ЖС 120*160",
+      "qty": "",
+      "reason": "Бой, Порча",
+      "photo": null,
+      "unit": "шт",
+      "comment": "eqw"
+    },
+    {
+      "id": "1761073596853",
+      "name": "Крышка для супницы 400 мл Round Bowl (д/супа)",
+      "qty": "",
+      "reason": "Транспортная упаковка",
+      "comment": "ddas",
+      "photo": null,
+      "unit": ""
+    }
+  ],
+  "trainees": [
+    {
+      "name": "Хидоятуллаев Эражбой",
+      "comment": "аыва",
+      "firstShiftDate": "29.07.2024",
+      "position": "Бригадир комплектации НОЧЬ"
+    }
+  ],
+  "comment": "",
+  "saucesDrinks": [
+    {
+      "name": "",
+      "qty": ""
+    }
+  ],
+  "updatedBy": "admin",
+  "author": "admin"
+}
