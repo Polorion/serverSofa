@@ -1,1 +1,8 @@
 node_modules/
+echo "# Secret files" >> .gitignore
+echo "*.json" >> .gitignore
+echo "*.key" >> .gitignore
+echo "*.pem" >> .gitignore
+echo ".env" >> .gitignore
+echo "config/credentials*" >> .gitignore
+echo "service-account*.json" >> .gitignore

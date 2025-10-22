@@ -36,7 +36,7 @@ router.get("/from/:date", async (req, res) => {
 
         // ======== Вкладка Заказы ========
         if (Array.isArray(data.order)) {
-            const sheet = workbook.addWorksheet("Order");
+            const sheet = workbook.addWorksheet("Заказы");
             sheet.columns = [
                 { header: "№", key: "index", width: 5 },
                 { header: "Наименование", key: "name", width: 40 },
@@ -49,19 +49,20 @@ router.get("/from/:date", async (req, res) => {
 
         // ======== Вкладка Списания ========
         if (Array.isArray(data.writeoff)) {
-            const sheet = workbook.addWorksheet("WriteOff");
+            const sheet = workbook.addWorksheet("Списания");
             sheet.columns = [
                 { header: "№", key: "index", width: 5 },
                 { header: "Наименование", key: "name", width: 40 },
                 { header: "Кол-во", key: "qty", width: 10 },
-                { header: "Причина", key: "reason", width: 30 },
+                { header: "Статья", key: "reason", width: 30 },
+                { header: "Причина", key: "comment", width: 30 },
             ];
             data.writeoff.forEach((item, i) => sheet.addRow({ index: i + 1, ...item }));
         }
 
         // ======== Вкладка Стажёры ========
         if (Array.isArray(data.trainees)) {
-            const sheet = workbook.addWorksheet("Trainees");
+            const sheet = workbook.addWorksheet("Стажёры");
             sheet.columns = [
                 { header: "№", key: "index", width: 5 },
                 { header: "Имя", key: "name", width: 30 },
@@ -72,17 +73,19 @@ router.get("/from/:date", async (req, res) => {
 
         // ======== Вкладка Соусы и напитки ========
         if (Array.isArray(data.saucesDrinks)) {
-            const sheet = workbook.addWorksheet("SaucesDrinks");
+            const sheet = workbook.addWorksheet("Соусы и напитки");
             sheet.columns = [
                 { header: "№", key: "index", width: 5 },
                 { header: "Наименование", key: "name", width: 40 },
-                { header: "Кол-во", key: "qty", width: 10 },
+                { header: "План", key: "planned", width: 10 },
+                { header: "Факт", key: "done", width: 10 },
+                { header: "Причина", key: "reason", width: 30 },
             ];
             data.saucesDrinks.forEach((item, i) => sheet.addRow({ index: i + 1, ...item }));
         }
 
         // ======== Инфо ========
-        const infoSheet = workbook.addWorksheet("Info");
+        const infoSheet = workbook.addWorksheet("Инфо");
         infoSheet.addRow(["Дата", date]);
         infoSheet.addRow(["Комментарий", data.comment || ""]);
         infoSheet.addRow(["Автор", data.updatedBy || ""]);
